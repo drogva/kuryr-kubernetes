@@ -1,0 +1,67 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: kuryr-config
+  namespace: kube-system
+data:
+  kuryr.conf: |
+    [DEFAULT]
+    debug = true
+
+    [kubernetes]
+    api_root = https://192.168.100.201:6443
+    token_file = /var/run/secrets/kubernetes.io/serviceaccount/token
+    ssl_ca_crt_file = /var/run/secrets/kubernetes.io/serviceaccount/ca.crt
+    endpoints_driver_octavia_provider = amphora
+    enabled_handlers = vif,endpoints,service,kuryrloadbalancer,kuryrport
+    pod_vif_driver = nested-vlan
+    pod_subnets_driver = default
+
+    [octavia_defaults]
+    member_mode = L3
+    lb_algorithm = LEAST_CONNECTIONS
+
+    [neutron]
+    auth_url = http://192.168.0.146:5000/v3
+    username = neutron
+    password = soldesk
+    project_name = service
+    project_domain_name = Default
+    user_domain_name = Default
+    auth_type = password
+
+    [neutron_defaults]
+    ovs_bridge = br-int
+    service_subnet = 3108c177-6150-43ef-a212-db28c0cda830
+    pod_security_groups = 115803d8-662d-487e-ae07-27280651c3b7
+    pod_subnet = add76b11-5109-421e-816c-93ca9eaf4f40
+    external_svc_net = ad3f1334-969e-4303-8534-3f607a6112a8
+    external_svc_subnet = a3471f45-2a00-4668-9356-3a5a25f5bc57
+    project = 79807dae09d74f7fb4491d47f294adfa
+
+    [namespace_subnet]
+    pod_subnet_pool = add76b11-5109-421e-816c-93ca9eaf4f40
+
+    [cni_daemon]
+    docker_mode = false
+    netns_proc_dir = /host_proc
+
+    [vif_plug_ovs_privileged]
+    helper_command = privsep-helper
+
+    [vif_plug_linux_bridge_privileged]
+    helper_command = privsep-helper
+
+    [pod_vif_nested]
+    worker_nodes_subnets = 9026480c-4dd6-4c4e-8d6a-08bc22a449e7
+
+    [binding]
+    driver = kuryr.lib.binding.drivers.vlan
+    link_iface = eth0
+
+    [health_server]
+    port = 8082
+
+    [cni_health_server]
+    port = 8090
+    max_memory_usage = 4096
